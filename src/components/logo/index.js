@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from 'react';
+import { Fragment, memo, useEffect, useState } from 'react';
 import cn from 'classnames';
 
 import * as style from './index.less';
@@ -116,7 +116,11 @@ function Logo({ cur, reset }) {
   return (
     <div className={style.logo} style={{ display }}>
       <div className={cn({ bg: true, [style.dragon]: true, [styleName]: true })} />
-      <p dangerouslySetInnerHTML={{ __html: i18n.titleCenter[lan] }} />
+      <p>
+        {i18n.titleCenter[lan].split('<br />').map((line, i) => (
+          <Fragment key={line}>{i > 0 && <br />}{line}</Fragment>
+        ))}
+      </p>
     </div>
   );
 }

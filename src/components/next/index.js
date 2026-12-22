@@ -36,11 +36,11 @@ function Next({ data }) {
   return (
     <div className={style.next}>
       {
-        block.map((arr, k1) => (
-          <div key={k1}>
+        [...block.keys()].map((y) => (
+          <div key={y}>
             {
-              arr.map((e, k2) => (
-                <b className={e ? 'c' : ''} key={k2} />
+              [...block[y].keys()].map((x) => (
+                <b className={block[y][x] ? 'c' : ''} key={x} />
               ))
             }
           </div>

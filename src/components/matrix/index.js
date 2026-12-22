@@ -133,14 +133,14 @@ function Matrix({ matrix, cur, reset }) {
   const result = isOver ? overState : getResult(matrix, cur, clearLines, animateColor);
   return (
     <div className={style.matrix} data-testid="matrix">{
-        result.map((p, k1) => (<p key={k1}>
+        [...result.keys()].map((y) => (<p key={y}>
           {
-            p.map((e, k2) => <b
+            [...result.get(y).keys()].map((x) => <b
               className={classnames({
-                c: e === 1,
-                d: e === 2,
+                c: result.getIn([y, x]) === 1,
+                d: result.getIn([y, x]) === 2,
               })}
-              key={k2}
+              key={x}
             />)
           }
         </p>))
