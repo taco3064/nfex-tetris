@@ -110,11 +110,11 @@ Immutable.is(List1, List2); // true
 ```
 似乎有阵清风吹过。
 
-React 做性能优化时有一个`大招`，就是使用 `shouldComponentUpdate()`，但它默认返回 `true`，即始终会执行 `render()` 方法，后面做 Virtual DOM 比较。
+React 做性能优化时有一个`大招`，就是用 `memo` 包裹组件：当比较函数认为 props 相等时，组件会跳过重新渲染；否则会执行渲染，后面做 Virtual DOM 比较。
 
-在使用原生属性时，为了得出shouldComponentUpdate正确的`true` or `false`，不得不用deepCopy、deepCompare来算出答案，消耗的性能很不划算。而在有了Immutable之后，使用上面的方法对深层结构的比较就变的易如反掌。
+在使用原生属性时，为了得出比较函数正确的`true` or `false`，不得不用deepCopy、deepCompare来算出答案，消耗的性能很不划算。而在有了Immutable之后，使用上面的方法对深层结构的比较就变的易如反掌。
 
-对于「俄罗斯方块」，试想棋盘是一个`二维数组`，可以移动的方块则是`形状(也是二维数组)`+`坐标`。棋盘与方块的叠加则组成了最后的结果`Matrix`。游戏中上面的属性都由`Immutable`构建，通过它的比较方法，可以轻松写好`shouldComponentUpdate`。源代码：[/src/components/matrix/index.js#L35](https://github.com/chvin/react-tetris/blob/master/src/components/matrix/index.js#L35)
+对于「俄罗斯方块」，试想棋盘是一个`二维数组`，可以移动的方块则是`形状(也是二维数组)`+`坐标`。棋盘与方块的叠加则组成了最后的结果`Matrix`。游戏中上面的属性都由`Immutable`构建，通过它的比较方法，可以用 `memo` 和 Immutable 的 `is` 轻松写好比较函数。源代码：[/src/components/matrix/index.js](src/components/matrix/index.js)
 
 Immutable学习资料：
 * [Immutable.js](http://facebook.github.io/immutable-js/)
@@ -202,8 +202,8 @@ Web Audio Api 学习资料：
 
 ----
 ## 5、开发中的经验梳理
-* 为所有的`component`都编写了`shouldComponentUpdate`，在手机上的性能相对有显著的提升。中大型应用在遇到性能上的问题的时候，写好shouldComponentUpdate 一定会帮你一把。
-* `无状态组件`（[Stateless Functional Components](https://medium.com/@joshblack/stateless-components-in-react-0-14-f9798f8b992d#.xjqnbfx4e)）是没有生命周期的。而因为上条因素，所有组件都需要生命周期 shouldComponentUpdate，所以未使用无状态组件。
+* 输出只取决于 props 的组件都用 `memo` 包裹，props 为 Immutable 值时用 Immutable 的 `is` 比较，在手机上的性能相对有显著的提升。中大型应用在遇到性能上的问题的时候，写好比较函数一定会帮你一把。
+* 所有组件都是使用 hooks 的函数组件。
 * 在 `webpack.config.js` 中的 devServer属性写入`host: '0.0.0.0'`，可以在开发时用ip访问，不局限在localhost；
 * redux中的`store`并非只能通过connect将方法传递给`container`，可以跳出组件，在别的文件拿出来做流程控制(dispatch)，源代码：[/src/control/states.js](https://github.com/chvin/react-tetris/blob/master/src/control/states.js)；
 * 用 react+redux 做持久化非常的方便，只要将redux状态储存，在每一个reduers做初始化的时候读取就好。
