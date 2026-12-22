@@ -142,22 +142,23 @@ const rootReducer = combineReducers({
 
 
 // store.js
-// Create a store method and the same general
-import { createStore } from 'redux';
+// Create the store with Redux Toolkit's configureStore
+import { configureStore } from '@reduxjs/toolkit';
 import rootReducer from './reducers';
 
-const store = createStore(rootReducer);
+const store = configureStore({ reducer: rootReducer });
 export default store;
 ```
 Through the new `combineReducers` the store object will be stored as an Immutable.js object, the container will be slightly different, but this is what we want:
 ``` JavaScript
-const mapStateToProps = (state) => ({
-  prop1: state.get('prop1'),
-  prop2: state.get('prop2'),
-  prop3: state.get('prop3'),
-  next: state.get('next'),
-});
-export default connect(mapStateToProps)(App);
+const App = () => {
+  const prop1 = useSelector((state) => state.get('prop1'));
+  const prop2 = useSelector((state) => state.get('prop2'));
+  const prop3 = useSelector((state) => state.get('prop3'));
+  const next = useSelector((state) => state.get('next'));
+  // ...
+};
+export default App;
 ```
 
 
