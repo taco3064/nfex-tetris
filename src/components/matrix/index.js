@@ -149,7 +149,7 @@ export default class Matrix extends React.Component {
       matrix = this.getResult();
     }
     return (
-      <div className={style.matrix}>{
+      <div className={style.matrix} data-testid="matrix">{
           matrix.map((p, k1) => (<p key={k1}>
             {
               p.map((e, k2) => <b

@@ -5,7 +5,8 @@
   "scripts": {
     "start": "webpack-dev-server --progress",
     "build": "rm -rf ./docs/* && webpack --config ./webpack.production.config.js --progress && ls ./docs",
-    "lint": "eslint src"
+    "lint": "eslint src",
+    "test:e2e": "playwright test"
   },
   "repository": {
     "type": "git",
@@ -25,6 +26,8 @@
   },
   "homepage": "https://github.com/chvin/react-tetris#readme",
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@zxing/library": "^0.23.0",
     "autoprefixer": "^6.7.2",
     "babel-core": "^6.13.2",
     "babel-loader": "^6.2.4",
