@@ -1,5 +1,6 @@
 const path = require('path');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
+const ReactRefreshWebpackPlugin = require('@pmmmwh/react-refresh-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const { version } = require('./package.json');
@@ -27,7 +28,16 @@ module.exports = (env, argv) => {
         {
           test: /\.(js|jsx)$/,
           exclude: /node_modules/,
-          use: 'babel-loader',
+          use: {
+            loader: 'babel-loader',
+            options: {
+              // Babel reads its env from NODE_ENV, which `--mode` does not set; without
+              // this a production build would use the development-only JSX runtime
+              envName: production ? 'production' : 'development',
+              // hot reload transform, development only
+              plugins: production ? [] : ['react-refresh/babel'],
+            },
+          },
         },
         {
           test: /\.(png|jpg|gif)$/,
@@ -63,7 +73,7 @@ module.exports = (env, argv) => {
       }),
       ...(production
         ? [new HtmlWebpackPlugin({ template: path.resolve(__dirname, 'server/index.tmpl.html') })]
-        : []),
+        : [new ReactRefreshWebpackPlugin()]),
     ],
     devServer: {
       static: './server',
