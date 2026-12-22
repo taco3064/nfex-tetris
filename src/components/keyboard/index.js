@@ -1,5 +1,5 @@
 import React from 'react';
-import Immutable from 'immutable';
+import { is } from 'immutable';
 import propTypes from 'prop-types';
 
 import * as style from './index.less';
@@ -71,7 +71,7 @@ export default class Keyboard extends React.Component {
     });
   }
   shouldComponentUpdate({ keyboard, filling }) {
-    return !Immutable.is(keyboard, this.props.keyboard) || filling !== this.props.filling;
+    return !is(keyboard, this.props.keyboard) || filling !== this.props.filling;
   }
   render() {
     const keyboard = this.props.keyboard;

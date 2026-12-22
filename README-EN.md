@@ -125,12 +125,12 @@ Immutable learning materials:
 ----
 ## 2. How to use Immutable.js in Redux
 Goal: `state` -> Immutable.
-Important plug-ins: [gajus/redux-immutable](https://github.com/gajus/redux-immutable)
-Will be provided by the original Redux combineReducers provided by the above plug-ins:
+Key piece: the project's own small `src/reducers/combineReducers.js`, an Immutable-aware combineReducers that keeps the state an Immutable `Map`
+The original Redux combineReducers is replaced by the one in that file:
 ``` JavaScript
 // rootReducers.js
 // import { combineReducers } from 'redux'; // The old method
-import { combineReducers } from 'redux-immutable'; // The new method
+import combineReducers from './combineReducers'; // The new method
 
 import prop1 from './prop1';
 import prop2 from './prop2';

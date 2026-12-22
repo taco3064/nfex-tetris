@@ -1,5 +1,5 @@
 import React from 'react';
-import immutable, { List } from 'immutable';
+import { is, List } from 'immutable';
 import classnames from 'classnames';
 import propTypes from 'prop-types';
 
@@ -37,12 +37,12 @@ export default class Matrix extends React.Component {
   shouldComponentUpdate(nextProps = {}) { // 使用Immutable 比较两个List 是否相等
     const props = this.props;
     return !(
-      immutable.is(nextProps.matrix, props.matrix) &&
-      immutable.is(
+      is(nextProps.matrix, props.matrix) &&
+      is(
         (nextProps.cur && nextProps.cur.shape),
         (props.cur && props.cur.shape)
       ) &&
-      immutable.is(
+      is(
         (nextProps.cur && nextProps.cur.xy),
         (props.cur && props.cur.xy)
       )

@@ -1,4 +1,4 @@
-import { combineReducers } from 'redux-immutable';
+import combineReducers from './combineReducers';
 import pause from './pause';
 import music from './music';
 import matrix from './matrix';
