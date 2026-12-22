@@ -1,9 +1,9 @@
-import { List } from 'immutable';
+import { fromJS } from 'immutable';
 import * as reducerType from '../../unit/reducerType';
 import { blankMatrix, lastRecord } from '../../unit/const';
 
 const initState = lastRecord && Array.isArray(lastRecord.matrix) ?
-  List(lastRecord.matrix.map(e => List(e))) : blankMatrix;
+  fromJS(lastRecord.matrix) : blankMatrix;
 
 const matrix = (state = initState, action) => {
   switch (action.type) {

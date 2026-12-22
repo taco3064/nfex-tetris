@@ -1,4 +1,4 @@
-import { List } from 'immutable';
+import { fromJS, List } from 'immutable';
 import { blockShape, origin } from './const';
 
 class Block {
@@ -18,7 +18,7 @@ class Block {
     }
 
     if (!option.shape) { // init
-      this.shape = List(blockShape[option.type].map(e => List(e)));
+      this.shape = fromJS(blockShape[option.type]);
     } else {
       this.shape = option.shape;
     }
@@ -54,11 +54,11 @@ class Block {
   }
   rotate() {
     const shape = this.shape;
-    let result = List([]);
+    let result = List();
     shape.forEach(m => m.forEach((n, k) => {
       const index = m.size - k - 1;
       if (result.get(index) === undefined) {
-        result = result.set(index, List([]));
+        result = result.set(index, List());
       }
       const tempK = result.get(index).push(n);
       result = result.set(index, tempK);

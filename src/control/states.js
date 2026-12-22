@@ -20,21 +20,20 @@ const getStartMatrix = (startLines) => { // 生成startLines
 
     return List(line);
   };
-  let startMatrix = List([]);
-
-  for (let i = 0; i < startLines; i++) {
-    if (i <= 2) { // 0-3
-      startMatrix = startMatrix.push(getLine(5, 8));
-    } else if (i <= 6) { // 4-6
-      startMatrix = startMatrix.push(getLine(4, 9));
-    } else { // 7-9
-      startMatrix = startMatrix.push(getLine(3, 9));
+  return List().withMutations((rows) => {
+    for (let i = 0; i < startLines; i++) {
+      if (i <= 2) { // 0-3
+        rows.push(getLine(5, 8));
+      } else if (i <= 6) { // 4-6
+        rows.push(getLine(4, 9));
+      } else { // 7-9
+        rows.push(getLine(3, 9));
+      }
     }
-  }
-  for (let i = 0, len = 20 - startLines; i < len; i++) { // 插入上部分的灰色
-    startMatrix = startMatrix.unshift(List(blankLine));
-  }
-  return startMatrix;
+    for (let i = 0, len = 20 - startLines; i < len; i++) { // 插入上部分的灰色
+      rows.unshift(List(blankLine));
+    }
+  });
 };
 
 const states = {
@@ -76,9 +75,7 @@ const states = {
         shape.forEach((m, k1) => (
           m.forEach((n, k2) => {
             if (n && xy.get(0) + k1 >= 0) { // 竖坐标可以为负
-              let line = matrix.get(xy.get(0) + k1);
-              line = line.set(xy.get(1) + k2, 1);
-              matrix = matrix.set(xy.get(0) + k1, line);
+              matrix = matrix.setIn([xy.get(0) + k1, xy.get(1) + k2], 1);
             }
           })
         ));

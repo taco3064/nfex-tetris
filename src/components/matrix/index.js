@@ -76,15 +76,15 @@ export default class Matrix extends React.Component {
       shape.forEach((m, k1) => (
         m.forEach((n, k2) => {
           if (n && xy.get(0) + k1 >= 0) { // 竖坐标可以为负
-            let line = matrix.get(xy.get(0) + k1);
+            const y = xy.get(0) + k1;
+            const x = xy.get(1) + k2;
             let color;
-            if (line.get(xy.get(1) + k2) === 1 && !clearLines) { // 矩阵与方块重合
+            if (matrix.getIn([y, x]) === 1 && !clearLines) { // 矩阵与方块重合
               color = 2;
             } else {
               color = 1;
             }
-            line = line.set(xy.get(1) + k2, color);
-            matrix = matrix.set(xy.get(0) + k1, line);
+            matrix = matrix.setIn([y, x], color);
           }
         })
       ));
