@@ -5,13 +5,13 @@ const START_TIME = new Date('2024-01-15T10:00:00');
 
 // Replace Math.random with a small seeded generator so the pieces and start lines repeat.
 const seedRandom = (seed) => {
-  let a = seed >>> 0; // eslint-disable-line no-bitwise
+  let a = seed >>> 0;
   Math.random = () => {
-    a = (a + 0x6D2B79F5) >>> 0; // eslint-disable-line no-bitwise
+    a = (a + 0x6D2B79F5) >>> 0;
     let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1); // eslint-disable-line no-bitwise
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61); // eslint-disable-line no-bitwise
-    return (((t ^ (t >>> 14)) >>> 0) / 4294967296); // eslint-disable-line no-bitwise
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return (((t ^ (t >>> 14)) >>> 0) / 4294967296);
   };
 };
 
