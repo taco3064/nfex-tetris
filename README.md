@@ -1,18 +1,19 @@
-# react-tetris
+# nfex-tetris
 
 > **Nibfin experiments.** This repository is one of a series that tests how far [Nibfin](https://taco3064.github.io/gh-nibfin/) can go beyond everyday feature work. Each one starts from a Proposal with numbered rules. Nibfin splits it into Issues, its station writes and checks the work, and a workflow verifies the result after every merge.
 >
 > | Experiment | What Nibfin makes | Status |
 > | --- | --- | --- |
-> | [nibfin-intro-video](https://github.com/taco3064/nibfin-intro-video) | A narrated introduction film, as code | Done · [watch it](https://taco3064.github.io/nibfin-intro-video/) |
-> | [nibfin-3d-character](https://github.com/taco3064/nibfin-3d-character) | A rigged 3D character, as code | In progress |
-> | [react-tetris](https://github.com/taco3064/react-tetris) | An old React 15 game, upgraded to React 19 | Upgrade done · [play it](https://taco3064.github.io/react-tetris/?lan=en) |
+> | [nfex-intro](https://github.com/taco3064/nfex-intro) | A narrated introduction film, as code | Done · [watch it](https://taco3064.github.io/nfex-intro/) |
+> | [nfex-3d](https://github.com/taco3064/nfex-3d) | A rigged 3D character, as code | In progress |
+> | [nfex-tetris](https://github.com/taco3064/nfex-tetris) | An old React 15 game, upgraded to React 19 | Upgrade done · [play it](https://taco3064.github.io/nfex-tetris/?lan=en) |
+> | [spring-boot-realworld-example-app](https://github.com/taco3064/spring-boot-realworld-example-app) | A Spring Boot 2.6 backend, upgraded to Spring Boot 4 | In progress |
 >
 > **Try Nibfin:** [Quick start](https://taco3064.github.io/gh-nibfin/quick-start/) · [How it works](https://taco3064.github.io/gh-nibfin/how-it-works/) · [Beyond software](https://taco3064.github.io/gh-nibfin/extended-uses/) · [Live results](https://taco3064.github.io/gh-nibfin/live/) · [GitHub Marketplace](https://github.com/marketplace/nibfin) · [Claude plugin](https://claude.ai/customize/plugins/id/9d673008-814c-47be-8563-b7cfa7d05827%40anthropic-plugin-directory?via=directory)
 
 A Tetris game written for React 15, upgraded by Nibfin to React 19 without changing how it plays.
 
-**[Play the upgraded game](https://taco3064.github.io/react-tetris/?lan=en)**
+**[Play the upgraded game](https://taco3064.github.io/nfex-tetris/?lan=en)**
 
 **This is a fork, with thanks to [Chvin](https://github.com/chvin).** The game and its design are the original author's work, from [chvin/react-tetris](https://github.com/chvin/react-tetris), licensed under Apache-2.0. Please [play the original](https://chvin.github.io/react-tetris/?lan=en) and give that repository your star. The author's article on how the game was made is kept in this fork: [English](ORIGINAL-README-EN.md) · [中文](ORIGINAL-README.md).
 
@@ -23,7 +24,7 @@ A Tetris game written for React 15, upgraded by Nibfin to React 19 without chang
 | Step | In this repo |
 | --- | --- |
 | Proposal | The game's behaviour and the upgrade rules, with numbered rules: what the player sees and does, how current the dependencies must be, and the order of an upgrade |
-| Issues | [One request](https://github.com/taco3064/react-tetris/issues/1) became 17 Issues: tests first, then the upgrades, then the rewrites, then the clean-up. `Blocked by` decides the order |
+| Issues | [One request](https://github.com/taco3064/nfex-tetris/issues/1) became 17 Issues: tests first, then the upgrades, then the rewrites, then the clean-up. `Blocked by` decides the order |
 | Build | Nibfin's station wrote the code for each Issue, checked the result against the rules and merged it |
 | Verify | After each merge, the `Test` and `E2E` workflows build the game and play it in a real browser, on desktop and mobile layouts. Only a build that passes is published to GitHub Pages |
 
@@ -51,7 +52,7 @@ A Tetris game written for React 15, upgraded by Nibfin to React 19 without chang
 | How the checks and the verification after each merge are set up | [`.nibfin/settings.json`](.nibfin/settings.json) and [`.github/workflows/`](.github/workflows/) |
 | How the game is tested in a browser with a controlled clock | [`e2e/`](e2e/) |
 | How a timer-heavy class component looks with hooks | [`src/components/matrix/index.js`](src/components/matrix/index.js) |
-| How the request was split and ordered | [Issues](https://github.com/taco3064/react-tetris/issues?q=is%3Aissue) |
+| How the request was split and ordered | [Issues](https://github.com/taco3064/nfex-tetris/issues?q=is%3Aissue) |
 
 ## What is inside
 
