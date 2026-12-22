@@ -1,4 +1,4 @@
-import { List } from 'immutable';
+import { fromJS } from 'immutable';
 import * as reducerType from '../../unit/reducerType';
 import { lastRecord } from '../../unit/const';
 import Block from '../../unit/block';
@@ -11,7 +11,7 @@ const initState = (() => {
   const option = {
     type: cur.type,
     rotateIndex: cur.rotateIndex,
-    shape: List(cur.shape.map(e => List(e))),
+    shape: fromJS(cur.shape),
     xy: cur.xy,
   };
   return new Block(option);
