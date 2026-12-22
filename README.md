@@ -124,12 +124,12 @@ Immutable学习资料：
 ----
 ## 2、如何在Redux中使用Immutable
 目标：将`state` -> Immutable化。
-关键的库：[gajus/redux-immutable](https://github.com/gajus/redux-immutable)
-将原来 Redux提供的combineReducers改由上面的库提供：
+关键的库：本项目自带的 `src/reducers/combineReducers.js`（一个很小的、支持 Immutable 的 combineReducers，state 保持为 Immutable `Map`）
+将原来 Redux提供的combineReducers改由上面的文件提供：
 ``` JavaScript
 // rootReducers.js
 // import { combineReducers } from 'redux'; // 旧的方法
-import { combineReducers } from 'redux-immutable'; // 新的方法
+import combineReducers from './combineReducers'; // 新的方法
 
 import prop1 from './prop1';
 import prop2 from './prop2';
