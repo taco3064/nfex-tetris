@@ -8,7 +8,8 @@ const combineReducers = (reducers) => {
     keys.forEach((key) => {
       const value = reducers[key](next.get(key), action);
       if (value === undefined) {
-        throw new Error(`Reducer "${key}" returned undefined for action "${action && action.type}".`);
+        const type = action && action.type;
+        throw new Error(`Reducer "${key}" returned undefined for action "${type}".`);
       }
       next.set(key, value);
     });
