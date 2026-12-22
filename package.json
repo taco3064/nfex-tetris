@@ -3,8 +3,8 @@
   "version": "1.0.1",
   "description": "使用React、Redux、Immutable编写「俄罗斯方块」。Use Tetact, Redux, Immutable to coding \"Tetris\".",
   "scripts": {
-    "start": "webpack-dev-server --progress",
-    "build": "rm -rf ./docs/* && webpack --config ./webpack.production.config.js --progress && ls ./docs",
+    "start": "webpack serve --progress",
+    "build": "webpack --mode production --progress && ls ./docs",
     "lint": "eslint src",
     "test:e2e": "playwright test"
   },
