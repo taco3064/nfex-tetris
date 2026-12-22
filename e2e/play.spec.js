@@ -115,7 +115,7 @@ test.describe('moving (R3.2)', () => {
     expect(await currentPiece(page)).toEqual([[5, 5], [6, 4], [6, 5], [6, 6]]);
   });
 
-  test('every piece keeps its shape when it rotates and has four cells', async ({ page }, info) => {
+  test('a rotated L piece still has four cells and a different shape', async ({ page }, info) => {
     const { press } = controlsFor(info);
     await open(page, { type: 'L', xy: [5, 4] });
     expect(trimmed(await currentPiece(page))).toEqual(trimmedShape(PIECES.L));
