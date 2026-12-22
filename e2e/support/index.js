@@ -4,4 +4,5 @@ module.exports = {
   ...require('./page'),
   ...require('./screen'),
   ...require('./input'),
+  ...require('./play'),
 };
