@@ -23,9 +23,12 @@ const languageOf = (page) => new URL(page.url()).searchParams.get('lan');
 /**
  * Open the built game with a controlled clock, a seeded Math.random and no third-party requests.
  * Options: query (full query string, e.g. '?lan=en'), lan, saved (object or raw stored string,
- * written before the page loads when nothing is stored yet), seed, time.
+ * written before the page loads when nothing is stored yet), seed, time, settle (game time to run
+ * after loading, 3000 ms by default; a saved running game that must be looked at as loaded uses 0).
  */
-const openGame = async (page, { lan, query, saved, seed = 1, time = START_TIME } = {}) => {
+const openGame = async (page, {
+  lan, query, saved, seed = 1, time = START_TIME, settle = 3000,
+} = {}) => {
   // Only the local server is reachable; the GitHub buttons in the guide are not loaded.
   await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.abort());
   await page.addInitScript(seedRandom, seed);
@@ -41,7 +44,9 @@ const openGame = async (page, { lan, query, saved, seed = 1, time = START_TIME }
   await page.clock.pauseAt(new Date(time.getTime() + 1000));
   await page.goto(query !== undefined ? `/${query}` : `/${lan ? `?lan=${lan}` : ''}`);
   await page.locator('[data-testid="matrix"]').waitFor();
-  await advance(page, 3000); // the start-up reset animation runs 41 steps of 40 ms
+  if (settle) {
+    await advance(page, settle); // the start-up reset animation runs 41 steps of 40 ms
+  }
   return page;
 };
 
