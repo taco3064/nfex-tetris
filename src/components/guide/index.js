@@ -20,7 +20,7 @@ export default function Guide() {
         if (active) {
           setQRCode(dataUrl);
         }
-      } catch (err) {
+      } catch {
         // Generation failed: leave the QR code hidden.
       }
     })();
