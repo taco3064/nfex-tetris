@@ -60,9 +60,8 @@ function App() {
     if (lastRecord) { // 读取记录
       if (lastRecord.cur && !lastRecord.pause) { // 拿到上一次游戏的状态, 如果在游戏中且没有暂停, 游戏继续
         const currentSpeedRun = store.getState().get('speedRun');
-        let timeout = speeds[currentSpeedRun - 1] / 2; // 继续时, 给予当前下落速度一半的停留时间
         // 停留时间不小于最快速的速度
-        timeout = currentSpeedRun < speeds[speeds.length - 1] ? speeds[speeds.length - 1] : currentSpeedRun;
+        const timeout = currentSpeedRun < speeds[speeds.length - 1] ? speeds[speeds.length - 1] : currentSpeedRun;
         states.auto(timeout);
       }
       if (!lastRecord.cur) {

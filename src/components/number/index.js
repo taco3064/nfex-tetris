@@ -6,8 +6,8 @@ import * as style from './index.less';
 const render = (data) => (
   <div className={style.number}>
     {
-      data.map((e, k) => (
-        <span className={cn(['bg', style[`s_${e}`]])} key={k} />
+      [...data.keys()].map((slot) => (
+        <span className={cn(['bg', style[`s_${data[slot]}`]])} key={slot} />
       ))
     }
   </div>
