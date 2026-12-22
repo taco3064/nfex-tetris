@@ -1,5 +1,13 @@
+> **Nibfin experiment.** This is a fork of [chvin/react-tetris](https://github.com/chvin/react-tetris), used to test whether [Nibfin](https://taco3064.github.io/gh-nibfin/) can upgrade an old project's dependencies and move its code to the style the new versions recommend, without changing how the game plays.
+>
+> **Why this project:** it is a complete, carefully made game written for React 15. Its class components, lifecycle methods and many timers make it a hard and honest upgrade test.
+>
+> **What changed:** React 15 to 19, class components to hooks, webpack 1 to 5, Redux Toolkit, Immutable 5, ESLint 10, and browser tests written before the upgrade. Nibfin split [one request](https://github.com/taco3064/react-tetris/issues/1) into 17 Issues and delivered them in order. A person stepped in once, after a network failure stopped one Issue.
+>
+> **Thank you, [Chvin](https://github.com/chvin).** The game, its design and the article below are the original author's work, published under Apache-2.0. The play links below open the original game, not this fork. To play or star the original, please visit [chvin/react-tetris](https://github.com/chvin/react-tetris).
+
 ### 中文介绍
-请查看 [README.md](https://github.com/chvin/react-tetris/blob/master/README.md)
+请查看 [README.md](README.md)
 
 ----
 ## Use React, Redux, Immutable to code Tetris.
