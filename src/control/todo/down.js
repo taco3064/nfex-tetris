@@ -38,9 +38,7 @@ const down = (store) => {
           shape.forEach((m, k1) => (
             m.forEach((n, k2) => {
               if (n && xy.get(0) + k1 >= 0) { // 竖坐标可以为负
-                let line = matrix.get(xy.get(0) + k1);
-                line = line.set(xy.get(1) + k2, 1);
-                matrix = matrix.set(xy.get(0) + k1, line);
+                matrix = matrix.setIn([xy.get(0) + k1, xy.get(1) + k2], 1);
               }
             })
           ));
