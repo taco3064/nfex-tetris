@@ -47,3 +47,9 @@ jspm_packages
 
 # Build output
 docs
+
+# Playwright output
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
