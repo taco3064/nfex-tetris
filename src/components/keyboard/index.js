@@ -53,7 +53,7 @@ function Keyboard({ keyboard, filling }) {
     document.addEventListener('mousedown', preventDefault, true);
 
     const bound = Object.keys(todo).map((key) => {
-      const { dom } = refs[key].current;
+      const dom = refs[key].current;
       const mousedown = () => {
         if (touchEventCatch[key] === true) {
           return;

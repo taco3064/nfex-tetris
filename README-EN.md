@@ -111,11 +111,11 @@ Immutable.is(List1, List2); // true
 ```
 It's smooth like a breeze blowing.
 
-React has a big trick when it comes to performance tuning. It uses `shouldComponentUpdate()` to check (as the name says) if the component should be re-rendered, it returns `true` by default, which always executes the `render()` method followed by the Virtual DOM comparison.
+React has a big trick when it comes to performance tuning. It wraps a component in `memo`: when the comparison function says the props are equal, the component skips re-rendering; otherwise it renders, followed by the Virtual DOM comparison.
 
-If we don't return a new object when making state updates, we would have to use `deepCopy` and `deepCompare` to calculate if the new state is equal to the previous one, the consumption of the performance is not worth it. With Immutable.js, it's easy to compare deep structures using the method above.
+If we don't return a new object when making state updates, we would have to use `deepCopy` and `deepCompare` to calculate if the new props are equal to the previous ones, the consumption of the performance is not worth it. With Immutable.js, it's easy to compare deep structures using the method above.
 
-For Tetris, imagine that the board is a `two-dimensional array`. The square that can be moved is `shape (also a two-dimensional array) + coordinates`. The superposition of the board and the box is composed of the final result of `Matrix`. The properties above are built by `Immutable.js`, through its comparison method, you can easily write `shouldComponentUpdate`. Source Code:[/src/components/matrix/index.js#L35](https://github.com/chvin/react-tetris/blob/master/src/components/matrix/index.js#L35)
+For Tetris, imagine that the board is a `two-dimensional array`. The square that can be moved is `shape (also a two-dimensional array) + coordinates`. The superposition of the board and the box is composed of the final result of `Matrix`. The properties above are built by `Immutable.js`, through its comparison method, you can easily write the comparison with `memo` and Immutable's `is`. Source Code:[/src/components/matrix/index.js](src/components/matrix/index.js)
 
 Immutable learning materials:
 * [Immutable.js](http://facebook.github.io/immutable-js/)
@@ -204,8 +204,8 @@ Web Audio Api learning materials:
 
 ----
 ## 5. Experience in Development
-* `shouldComponentUpdate` is written for all react components, which on the phone causes a significant performance improvement. For Large and medium-sized applications when facing performance problems, try writing your own  `shouldComponentUpdate`, it will most probably help you.
-* `Stateless Functional Components`([Stateless Functional Components](https://medium.com/@joshblack/stateless-components-in-react-0-14-f9798f8b992d#.xjqnbfx4e)) has no lifecycle hooks. And because all components need to write the life cycle hook `shouldComponentUpdate`, they are not used.
+* Components whose output depends only on their props are wrapped in `memo`, with Immutable's `is` comparisons where the props are Immutable values, which on the phone causes a significant performance improvement. For large and medium-sized applications when facing performance problems, try writing a good comparison function, it will most probably help you.
+* All components are function components with hooks.
 * In the `webpack.config.js` `devServer` attribute is written `host: '0.0.0.0'`, but you can be use in the development any other ip, not limited to localhost;
 * Redux in the `store` not only connect to the method passed to `container`, you can jump out of the component, in other documents out to do flow control (dispatch), the source code:[/src/control/states.js](https://github.com/chvin/react-tetris/blob/master/src/control/states.js)；
 * Dealing with persistence in React + Redux is very convenient, as long as the redux state of storage, reducers do read in each of the initialization time.
