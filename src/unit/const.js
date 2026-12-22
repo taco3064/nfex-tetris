@@ -105,9 +105,11 @@ const lan = (() => {
   return l;
 })();
 
-document.title = i18n.data.title[lan];
+const i18nData = i18n.data;
 
-module.exports = {
+document.title = i18nData.title[lan];
+
+export {
   blockShape,
   origin,
   blockType,
@@ -123,5 +125,5 @@ module.exports = {
   eachLines,
   transform,
   lan,
-  i18n: i18n.data,
+  i18nData as i18n,
 };
