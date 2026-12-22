@@ -20,12 +20,6 @@ export default defineConfig([
     languageOptions: {
       globals: globals.browser,
     },
-    rules: {
-      // React 15 uses the classic JSX runtime, where JSX implicitly references
-      // `React`; ESLint does not track that reference. Remove this pattern
-      // together with the React upgrade that switches to the automatic runtime.
-      'no-unused-vars': ['error', { varsIgnorePattern: '^React$' }],
-    },
   },
 
   // TEMPORARY: the settings below exist only because the current source breaks
