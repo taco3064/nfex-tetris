@@ -2,17 +2,18 @@ var config = require('./w.config');
 
 // dev环境配置
 module.exports = {
+  mode: 'development',
   devtool: config.devtool,
   entry: config.entry,
   output: {
     path: __dirname + '/server',
     filename: 'app.js',
   },
-  eslint: config.eslint,
   module: {
-    loaders: config.loaders
+    rules: config.rules
   },
   plugins: config.devPlugins,
   devServer: config.devServer,
-  postcss: config.postcss
+  // 有错误时不输出bundle
+  optimization: { emitOnErrors: false }
 };
