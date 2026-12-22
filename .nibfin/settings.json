@@ -1,0 +1,10 @@
+{
+  "checks": ["npm ci", "npm run lint"],
+  "verify": {
+    "test": { "workflow": "test.yml" },
+    "e2e": { "workflow": "e2e.yml" }
+  },
+  "models": {
+    "claude": { "deliver": "sonnet", "accept": "sonnet" }
+  }
+}
