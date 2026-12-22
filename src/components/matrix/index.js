@@ -108,7 +108,7 @@ function Matrix({ matrix, cur, reset }) {
       });
     });
     return () => ids.forEach((id) => clearTimeout(id));
-  }, [clearRun, clearLines]);
+  }, [clearRun]);
 
   useEffect(() => {
     if (overRun === 0) {
