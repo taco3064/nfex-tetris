@@ -14,12 +14,16 @@ export default function Guide() {
       return undefined;
     }
     let active = true;
-    QRCode.toDataURL(location.href, { margin: 1 })
-        .then((dataUrl) => {
-          if (active) {
-            setQRCode(dataUrl);
-          }
-        });
+    (async () => {
+      try {
+        const dataUrl = await QRCode.toDataURL(location.href, { margin: 1 });
+        if (active) {
+          setQRCode(dataUrl);
+        }
+      } catch (err) {
+        // Generation failed: leave the QR code hidden.
+      }
+    })();
     return () => { active = false; };
   }, [mobile]);
 
