@@ -1,5 +1,4 @@
-import React from 'react';
-import propTypes from 'prop-types';
+import { memo, useEffect, useState } from 'react';
 
 import Number from '../number';
 import { i18n, lan } from '../../unit/const';
@@ -8,73 +7,57 @@ const DF = i18n.point[lan];
 const ZDF = i18n.highestScore[lan];
 const SLDF = i18n.lastRound[lan];
 
-export default class Point extends React.Component {
-  constructor() {
-    super();
-    this.state = {
-      label: '',
-      number: 0,
-    };
-  }
-  componentWillMount() {
-    this.onChange(this.props);
-  }
-  componentWillReceiveProps(nextProps) {
-    this.onChange(nextProps);
-  }
-  shouldComponentUpdate({ cur, point, max }) {
-    const props = this.props;
-    return cur !== props.cur || point !== props.point || max !== props.max || !props.cur;
-  }
-  onChange({ cur, point, max }) {
-    clearInterval(Point.timeout);
-    if (cur) { // 在游戏进行中
-      this.setState({
-        label: point >= max ? ZDF : DF,
-        number: point,
-      });
-    } else { // 游戏未开始
-      const toggle = () => { // 最高分与上轮得分交替出现
-        this.setState({
-          label: SLDF,
-          number: point,
-        });
-        Point.timeout = setTimeout(() => {
-          this.setState({
-            label: ZDF,
-            number: max,
-          });
-          Point.timeout = setTimeout(toggle, 3000);
-        }, 3000);
-      };
+function Point(props) {
+  const { cur, point, max } = props;
+  const [showMax, setShowMax] = useState(false); // 最高分与上轮得分交替的相位
+  const [seen, setSeen] = useState(props);
 
-      if (point !== 0) { // 如果为上轮没玩, 也不用提示了
-        toggle();
-      } else {
-        this.setState({
-          label: ZDF,
-          number: max,
-        });
-      }
+  // 每次父组件重新渲染都从"上轮得分"重新开始交替
+  if (seen !== props) {
+    setSeen(props);
+    setShowMax(false);
+  }
+
+  useEffect(() => {
+    if (props.cur || props.point === 0) { // 游戏进行中, 或上轮没玩: 不交替
+      return undefined;
     }
+    let timeout = null;
+    const toggle = () => {
+      timeout = setTimeout(() => {
+        setShowMax(true);
+        timeout = setTimeout(() => {
+          setShowMax(false);
+          toggle();
+        }, 3000);
+      }, 3000);
+    };
+    toggle();
+    return () => clearTimeout(timeout);
+  }, [props]);
+
+  let label;
+  let number;
+  if (cur) { // 在游戏进行中
+    label = point >= max ? ZDF : DF;
+    number = point;
+  } else if (point !== 0 && !showMax) { // 游戏未开始, 上轮得分
+    label = SLDF;
+    number = point;
+  } else { // 最高分
+    label = ZDF;
+    number = max;
   }
-  render() {
-    return (
-      <div>
-        <p>{ this.state.label }</p>
-        <Number number={this.state.number} />
-      </div>
-    );
-  }
+
+  return (
+    <div>
+      <p>{ label }</p>
+      <Number number={number} />
+    </div>
+  );
 }
 
-Point.statics = {
-  timeout: null,
-};
-
-Point.propTypes = {
-  cur: propTypes.bool,
-  max: propTypes.number.isRequired,
-  point: propTypes.number.isRequired,
-};
-
+export default memo(
+  Point,
+  (prev, next) => next.cur === prev.cur && next.point === prev.point && next.max === prev.max && prev.cur,
+);
