@@ -206,7 +206,7 @@ Web Audio Api 学习资料：
 * 在 `webpack.config.js` 中的 devServer属性写入`host: '0.0.0.0'`，可以在开发时用ip访问，不局限在localhost；
 * redux中的`store`并非只能通过connect将方法传递给`container`，可以跳出组件，在别的文件拿出来做流程控制(dispatch)，源代码：[/src/control/states.js](https://github.com/chvin/react-tetris/blob/master/src/control/states.js)；
 * 用 react+redux 做持久化非常的方便，只要将redux状态储存，在每一个reduers做初始化的时候读取就好。
-* 通过配置 `.eslintrc.js`，项目中集成了 `ESLint` 检验。使用 ESLint 可以使编码按规范编写，有效地控制代码质量。不符规范的代码可以通过 `npm run lint` 与IDE发现错误（不再在构建时检查）。 参考：[Airbnb: React使用规范](https://github.com/dwqs/react-style-guide)；
+* 通过配置 `eslint.config.mjs`，项目中集成了 `ESLint` 检验。使用 ESLint 可以使编码按规范编写，有效地控制代码质量。不符规范的代码可以通过 `npm run lint` 与IDE发现错误（不再在构建时检查）。 规则来自 ESLint 及其 React、Hooks、import 与无障碍插件的推荐配置；
 
 ----
 ## 6、总结
