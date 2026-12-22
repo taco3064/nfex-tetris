@@ -141,23 +141,24 @@ const rootReducer = combineReducers({
 
 
 // store.js
-// 创建store的方法和常规一样
-import { createStore } from 'redux';
+// 创建store使用Redux Toolkit的configureStore
+import { configureStore } from '@reduxjs/toolkit';
 import rootReducer from './reducers';
 
-const store = createStore(rootReducer);
+const store = configureStore({ reducer: rootReducer });
 export default store;
 ```
 通过新的`combineReducers`将把store对象转化成Immutable，在container中使用时也会略有不同（但这正是我们想要的）：
 
 ``` JavaScript
-const mapStateToProps = (state) => ({
-  prop1: state.get('prop1'),
-  prop2: state.get('prop2'),
-  prop3: state.get('prop3'),
-  next: state.get('next'),
-});
-export default connect(mapStateToProps)(App);
+const App = () => {
+  const prop1 = useSelector((state) => state.get('prop1'));
+  const prop2 = useSelector((state) => state.get('prop2'));
+  const prop3 = useSelector((state) => state.get('prop3'));
+  const next = useSelector((state) => state.get('next'));
+  // ...
+};
+export default App;
 ```
 
 ----

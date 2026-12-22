@@ -1,7 +1,6 @@
-import React from 'react';
-import { connect } from 'react-redux';
+import { useLayoutEffect, useState } from 'react';
+import { useSelector, useStore } from 'react-redux';
 import classnames from 'classnames';
-import propTypes from 'prop-types';
 
 import * as style from './index.less';
 
@@ -20,30 +19,50 @@ import { transform, lastRecord, speeds, i18n, lan } from '../unit/const';
 import { visibilityChangeEvent, isFocus } from '../unit/';
 import states from '../control/states';
 
-class App extends React.Component {
-  constructor() {
-    super();
-    this.state = {
-      w: document.documentElement.clientWidth,
-      h: document.documentElement.clientHeight,
+const getSize = () => ({
+  w: document.documentElement.clientWidth,
+  h: document.documentElement.clientHeight,
+});
+
+function App() {
+  const store = useStore();
+  const pause = useSelector((state) => state.get('pause'));
+  const music = useSelector((state) => state.get('music'));
+  const matrix = useSelector((state) => state.get('matrix'));
+  const next = useSelector((state) => state.get('next'));
+  const cur = useSelector((state) => state.get('cur'));
+  const speedStart = useSelector((state) => state.get('speedStart'));
+  const speedRun = useSelector((state) => state.get('speedRun'));
+  const startLines = useSelector((state) => state.get('startLines'));
+  const clearLines = useSelector((state) => state.get('clearLines'));
+  const points = useSelector((state) => state.get('points'));
+  const max = useSelector((state) => state.get('max'));
+  const reset = useSelector((state) => state.get('reset'));
+  const drop = useSelector((state) => state.get('drop'));
+  const keyboard = useSelector((state) => state.get('keyboard'));
+  const [windowSize, setWindowSize] = useState(getSize);
+
+  // 窗口大小变化时更新尺寸 (capture phase, 与原来一致)
+  useLayoutEffect(() => {
+    const onResize = () => setWindowSize(getSize());
+    window.addEventListener('resize', onResize, true);
+    return () => window.removeEventListener('resize', onResize, true);
+  }, []);
+
+  useLayoutEffect(() => {
+    const onVisibilityChange = () => {
+      states.focus(isFocus());
     };
-  }
-  componentWillMount() {
-    window.addEventListener('resize', this.resize.bind(this), true);
-  }
-  componentDidMount() {
     if (visibilityChangeEvent) { // 将页面的焦点变换写入store
-      document.addEventListener(visibilityChangeEvent, () => {
-        states.focus(isFocus());
-      }, false);
+      document.addEventListener(visibilityChangeEvent, onVisibilityChange, false);
     }
 
     if (lastRecord) { // 读取记录
       if (lastRecord.cur && !lastRecord.pause) { // 拿到上一次游戏的状态, 如果在游戏中且没有暂停, 游戏继续
-        const speedRun = this.props.speedRun;
-        let timeout = speeds[speedRun - 1] / 2; // 继续时, 给予当前下落速度一半的停留时间
+        const currentSpeedRun = store.getState().get('speedRun');
+        let timeout = speeds[currentSpeedRun - 1] / 2; // 继续时, 给予当前下落速度一半的停留时间
         // 停留时间不小于最快速的速度
-        timeout = speedRun < speeds[speeds.length - 1] ? speeds[speeds.length - 1] : speedRun;
+        timeout = currentSpeedRun < speeds[speeds.length - 1] ? speeds[speeds.length - 1] : currentSpeedRun;
         states.auto(timeout);
       }
       if (!lastRecord.cur) {
@@ -52,111 +71,74 @@ class App extends React.Component {
     } else {
       states.overStart();
     }
-  }
-  resize() {
-    this.setState({
-      w: document.documentElement.clientWidth,
-      h: document.documentElement.clientHeight,
-    });
-  }
-  render() {
-    let filling = 0;
-    const size = (() => {
-      const w = this.state.w;
-      const h = this.state.h;
-      const ratio = h / w;
-      let scale;
-      let css = {};
-      if (ratio < 1.5) {
-        scale = h / 960;
-      } else {
-        scale = w / 640;
-        filling = (h - (960 * scale)) / scale / 3;
-        css = {
-          paddingTop: Math.floor(filling) + 42,
-          paddingBottom: Math.floor(filling),
-          marginTop: Math.floor(-480 - (filling * 1.5)),
-        };
-      }
-      css[transform] = `scale(${scale})`;
-      return css;
-    })();
 
-    return (
-      <div
-        className={style.app}
-        style={size}
-      >
-        <div className={classnames({ [style.rect]: true, [style.drop]: this.props.drop })}>
-          <Decorate />
-          <div className={style.screen}>
-            <div className={style.panel}>
-              <Matrix
-                matrix={this.props.matrix}
-                cur={this.props.cur}
-                reset={this.props.reset}
+    return () => {
+      if (visibilityChangeEvent) {
+        document.removeEventListener(visibilityChangeEvent, onVisibilityChange, false);
+      }
+    };
+  }, [store]);
+
+  let filling = 0;
+  const size = (() => {
+    const { w, h } = windowSize;
+    const ratio = h / w;
+    let scale;
+    let css = {};
+    if (ratio < 1.5) {
+      scale = h / 960;
+    } else {
+      scale = w / 640;
+      filling = (h - (960 * scale)) / scale / 3;
+      css = {
+        paddingTop: Math.floor(filling) + 42,
+        paddingBottom: Math.floor(filling),
+        marginTop: Math.floor(-480 - (filling * 1.5)),
+      };
+    }
+    css[transform] = `scale(${scale})`;
+    return css;
+  })();
+
+  return (
+    <div
+      className={style.app}
+      style={size}
+    >
+      <div className={classnames({ [style.rect]: true, [style.drop]: drop })}>
+        <Decorate />
+        <div className={style.screen}>
+          <div className={style.panel}>
+            <Matrix
+              matrix={matrix}
+              cur={cur}
+              reset={reset}
+            />
+            <Logo cur={!!cur} reset={reset} />
+            <div className={style.state}>
+              <Point cur={!!cur} point={points} max={max} />
+              <p>{ cur ? i18n.cleans[lan] : i18n.startLine[lan] }</p>
+              <Number number={cur ? clearLines : startLines} />
+              <p>{i18n.level[lan]}</p>
+              <Number
+                number={cur ? speedRun : speedStart}
+                length={1}
               />
-              <Logo cur={!!this.props.cur} reset={this.props.reset} />
-              <div className={style.state}>
-                <Point cur={!!this.props.cur} point={this.props.points} max={this.props.max} />
-                <p>{ this.props.cur ? i18n.cleans[lan] : i18n.startLine[lan] }</p>
-                <Number number={this.props.cur ? this.props.clearLines : this.props.startLines} />
-                <p>{i18n.level[lan]}</p>
-                <Number
-                  number={this.props.cur ? this.props.speedRun : this.props.speedStart}
-                  length={1}
-                />
-                <p>{i18n.next[lan]}</p>
-                <Next data={this.props.next} />
-                <div className={style.bottom}>
-                  <Music data={this.props.music} />
-                  <Pause data={this.props.pause} />
-                  <Number time />
-                </div>
+              <p>{i18n.next[lan]}</p>
+              <Next data={next} />
+              <div className={style.bottom}>
+                <Music data={music} />
+                <Pause data={pause} />
+                <Number time />
               </div>
             </div>
           </div>
         </div>
-        <Keyboard filling={filling} keyboard={this.props.keyboard} />
-        <Guide />
       </div>
-    );
-  }
+      <Keyboard filling={filling} keyboard={keyboard} />
+      <Guide />
+    </div>
+  );
 }
 
-App.propTypes = {
-  music: propTypes.bool.isRequired,
-  pause: propTypes.bool.isRequired,
-  matrix: propTypes.object.isRequired,
-  next: propTypes.string.isRequired,
-  cur: propTypes.object,
-  dispatch: propTypes.func.isRequired,
-  speedStart: propTypes.number.isRequired,
-  speedRun: propTypes.number.isRequired,
-  startLines: propTypes.number.isRequired,
-  clearLines: propTypes.number.isRequired,
-  points: propTypes.number.isRequired,
-  max: propTypes.number.isRequired,
-  reset: propTypes.bool.isRequired,
-  drop: propTypes.bool.isRequired,
-  keyboard: propTypes.object.isRequired,
-};
-
-const mapStateToProps = (state) => ({
-  pause: state.get('pause'),
-  music: state.get('music'),
-  matrix: state.get('matrix'),
-  next: state.get('next'),
-  cur: state.get('cur'),
-  speedStart: state.get('speedStart'),
-  speedRun: state.get('speedRun'),
-  startLines: state.get('startLines'),
-  clearLines: state.get('clearLines'),
-  points: state.get('points'),
-  max: state.get('max'),
-  reset: state.get('reset'),
-  drop: state.get('drop'),
-  keyboard: state.get('keyboard'),
-});
-
-export default connect(mapStateToProps)(App);
+export default App;
