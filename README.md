@@ -15,7 +15,7 @@ A Tetris game written for React 15, upgraded by Nibfin to React 19 without chang
 
 **[Play the upgraded game](https://taco3064.github.io/nfex-tetris/?lan=en)**
 
-**This is a fork, with thanks to [Chvin](https://github.com/chvin).** The game and its design are the original author's work, from [chvin/react-tetris](https://github.com/chvin/react-tetris), licensed under Apache-2.0. Please [play the original](https://chvin.github.io/react-tetris/?lan=en) and give that repository your star. The author's article on how the game was made is kept in this fork: [English](ORIGINAL-README-EN.md) · [中文](ORIGINAL-README.md).
+**This is a fork, with thanks to [Chvin](https://github.com/chvin).** The game and its design are the original author's work, from [chvin/react-tetris](https://github.com/chvin/react-tetris), licensed under [Apache-2.0](LICENSE); the changes made in this fork are listed under [What changed](#what-changed). Please [play the original](https://chvin.github.io/react-tetris/?lan=en) and give that repository your star. The author's article on how the game was made is kept in this fork: [English](ORIGINAL-README-EN.md) · [中文](ORIGINAL-README.md).
 
 **Why this project.** It is a complete, carefully made game whose class components, lifecycle methods and many timers make it a hard and honest test: can Nibfin upgrade every dependency and move the code to the style the new versions recommend, while the player notices nothing?
 
