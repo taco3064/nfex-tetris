@@ -1,6 +1,6 @@
 # nfex-tetris
 
-> **Nibfin experiments.** This repository is one of a series that tests how far [Nibfin](https://taco3064.github.io/gh-nibfin/) can go beyond everyday feature work. Each one starts from a Proposal with numbered rules. Nibfin splits it into Issues, its station writes and checks the work, and a workflow verifies the result after every merge.
+> **Nibfin experiments.** This repository is one of a series that tests how far [Nibfin](https://taco3064.github.io/gh-nibfin/) can go beyond everyday feature work. Each one starts from a Proposal with numbered rules. Nibfin splits it into Issues, its station writes and checks the work, and after every merge Nibfin starts a workflow that verifies the result.
 >
 > | Experiment | What Nibfin makes | Status |
 > | --- | --- | --- |
@@ -26,7 +26,7 @@ A Tetris game written for React 15, upgraded by Nibfin to React 19 without chang
 | Proposal | The game's behaviour and the upgrade rules, with numbered rules: what the player sees and does, how current the dependencies must be, and the order of an upgrade |
 | Issues | [One request](https://github.com/taco3064/nfex-tetris/issues/1) became 17 Issues: tests first, then the upgrades, then the rewrites, then the clean-up. `Blocked by` decides the order |
 | Build | Nibfin's station wrote the code for each Issue, checked the result against the rules and merged it |
-| Verify | After each merge, the `Test` and `E2E` workflows build the game and play it in a real browser, on desktop and mobile layouts. Only a build that passes is published to GitHub Pages |
+| Verify | After each merge, Nibfin starts the `Test` and `E2E` workflows: they build the game and play it in a real browser, on desktop and mobile layouts. Only a build that passes is published to GitHub Pages |
 
 ## What changed
 
