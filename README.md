@@ -43,6 +43,7 @@ A Tetris game written for React 15, upgraded by Nibfin to React 19 without chang
 - **A big upgrade can start from one request.** Going from React 15 to 19 took 17 Issues and less than eight hours.
 - **New versions mean new style.** The rules ask for the style the new version recommends, so the class components were rewritten with hooks instead of being kept because they still worked.
 - **Tests come first.** Nibfin wrote the browser tests on the old version, so every later step was compared with how the game really behaved.
+- **The player notices nothing.** We kept 22 checks of the old game out of Nibfin's sight and ran them on the upgraded one. All 22 pass.
 - **The limits are honest.** A person stepped in once: a network failure stopped one Issue, and Nibfin could not get past it on its own.
 
 ## Use it as a reference
